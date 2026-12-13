@@ -12,6 +12,8 @@ You can return the answer in any order.
 
  
 
+Original
+C++
  **Example 1:** 
 
  **Input:**  `nums = [2,7,11,15], target = 9`
@@ -58,25 +60,23 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 ## Solution
 
 **Language:** C++  
-**Runtime:** 1 ms (beats 79.48%)  
-**Memory:** 14.7 MB (beats 57.80%)  
-**Submitted:** 2026-10-23T18:19:14.973Z  
+**Runtime:** 37 ms (beats 30.61%)  
+**Memory:** 14.1 MB (beats 87.10%)  
+**Submitted:** 2026-12-13T18:22:06.180Z  
 
 ```cpp
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        unordered_map<int, int> pairIdx;
-
-        for (int i = 0; i < nums.size(); ++i) {
-            int num = nums[i];
-            if (pairIdx.find(target - num) != pairIdx.end()) {
-                return {i, pairIdx[target - num]};
+        int n=nums.size();
+        for(int i=0;i<n-1;i++){
+            for(int j=i+1;j<n;j++){
+                if(nums[i]+nums[j]==target){
+                    return {i,j};
+                }
             }
-            pairIdx[num] = i;
         }
-
-        return {};        
+        return {};
     }
 };
 ```
