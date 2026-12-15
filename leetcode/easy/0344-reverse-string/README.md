@@ -10,6 +10,8 @@ You must do this by modifying the input array in-place with `O(1)` extra memory.
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -36,21 +38,21 @@ Output: ["h","a","n","n","a","H"]
 ## Solution
 
 **Language:** C++  
-**Runtime:** 69 ms (beats 2.08%)  
-**Memory:** 27.3 MB (beats 15.58%)  
-**Submitted:** 2026-09-20T15:30:54.537Z  
+**Runtime:** 1 ms (beats 24.23%)  
+**Memory:** 27.3 MB (beats 25.62%)  
+**Submitted:** 2026-12-15T18:15:28.113Z  
 
 ```cpp
 class Solution {
 public:
     void reverseString(vector<char>& s) {
-        char c;
-        for(int i=0;i<s.size()/2;i++){
-            c=s[s.size()-i-1];
-            s[s.size()-i-1]=s[i];
-            s[i]=c;
+        char ch;
+        int n=s.size();
+        for(int i=0;i<n/2;i++){
+            ch=s[i];
+            s[i]=s[n-i-1];
+            s[n-i-1]=ch;
         }
-        for(auto i :s) cout<<i;
     }
 };
 ```
