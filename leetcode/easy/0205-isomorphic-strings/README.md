@@ -54,30 +54,21 @@ The strings `s` and `t` can not be made identical as `'1'` needs to be mapped to
 ## Solution
 
 **Language:** C++  
-**Runtime:** 3 ms (beats 37.49%)  
-**Memory:** 9.3 MB (beats 44.78%)  
-**Submitted:** 2026-12-16T18:24:39.148Z  
+**Runtime:** 0 ms  
+**Memory:** 7.8 MB  
+**Submitted:** 2026-12-16T18:36:13.809Z  
 
 ```cpp
 class Solution {
 public:
     bool isIsomorphic(string s, string t) {
         if(s.length()!=t.length()) return false;
-        unordered_map<char,char> m,n;
-        for(int i=0;i<s.length();i++){
-            if(!m[s[i]] ||m[s[i]]==t[i]){
-            m[s[i]]=t[i];}
-            else{
-                return false;
-            }
-            if(!n[t[i]] ||n[t[i]]==s[i]){
-            n[t[i]]=s[i];}
-            else{
-                return false;
-            }
+        int ss[256]={0},tt[256]={0};
+        for(int i=0;i<s.legth();i++){
+            if(ss[s[i]]!=tt[t[i]]) return false;
+            ss[s[i]]=i+1;
             
         }
-        return true;
     }
 };
 ```
