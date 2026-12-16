@@ -41,8 +41,8 @@ Explanation: There is no common prefix among the input strings.
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 11.9 MB (beats 26.18%)  
-**Submitted:** 2026-12-16T17:30:29.080Z  
+**Memory:** 12.1 MB (beats 16.90%)  
+**Submitted:** 2026-12-16T17:35:28.551Z  
 
 ```cpp
 class Solution {
@@ -59,12 +59,13 @@ public:
         for(string wd:strs){
             for(int i=0;i<min_len;i++){
                     if(wd[i]!=min_wor[i]){
-                        min_wor=wd.substr(0,i);
-                        min_len=min_wor.length();
+                        min_len=i;
                     }
+                    if(min_len==0) return "";
             }
+
         }
-        return min_wor;
+        return min_wor.substr(0,min_len);
     }
 };
 ```
