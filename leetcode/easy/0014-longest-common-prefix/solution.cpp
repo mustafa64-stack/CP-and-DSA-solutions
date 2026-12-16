@@ -12,11 +12,12 @@ public:
         for(string wd:strs){
             for(int i=0;i<min_len;i++){
                     if(wd[i]!=min_wor[i]){
-                        min_wor=wd.substr(0,i);
-                        min_len=min_wor.length();
+                        min_len=i;
                     }
+                    if(min_len==0) return "";
             }
+
         }
-        return min_wor;
+        return min_wor.substr(0,min_len);
     }
 };
