@@ -10,6 +10,8 @@ If there is no common prefix, return an empty string `""`.
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -31,33 +33,38 @@ Explanation: There is no common prefix among the input strings.
 
  **Constraints:** 
 
-- 1 <= strs.length <= 200
-- 0 <= strs[i].length <= 200
-- strs[i] consists of only lowercase English letters if it is non-empty.
+- `1 <= strs.length <= 200`
+- `0 <= strs[i].length <= 200`
+- `strs[i]` consists of only lowercase English letters if it is non-empty.
 
 ## Solution
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 12 MB (beats 22.77%)  
-**Submitted:** 2026-10-25T06:59:56.373Z  
+**Memory:** 11.9 MB (beats 26.18%)  
+**Submitted:** 2026-12-16T17:30:29.080Z  
 
 ```cpp
 class Solution {
 public:
     string longestCommonPrefix(vector<string>& strs) {
-        int minlen=strs[0].size();
-        for(int i=0;i<strs.size()-1;i++){
-            string first=strs[i];
-            string second=strs[i+1];
-            int j;
-            int mins=min(first.size(),second.size());
-            for(j=0;j<mins;j++){
-                if(first[j]!=second[j]) break;
+        int min_len=201;
+        string min_wor="";
+        for(string i:strs){
+            if(i.length()<min_len){
+                min_len=i.length();
+                min_wor=i;
             }
-            minlen=min(minlen,j);
         }
-      return strs[0].substr(0,minlen);  
+        for(string wd:strs){
+            for(int i=0;i<min_len;i++){
+                    if(wd[i]!=min_wor[i]){
+                        min_wor=wd.substr(0,i);
+                        min_len=min_wor.length();
+                    }
+            }
+        }
+        return min_wor;
     }
 };
 ```
