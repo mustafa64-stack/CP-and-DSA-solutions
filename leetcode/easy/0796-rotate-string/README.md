@@ -45,27 +45,18 @@ No sequence of rotations of `s` can produce `"abced"`. The characters appear in 
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 7.8 MB (beats 92.57%)  
-**Submitted:** 2026-12-17T16:44:54.592Z  
+**Memory:** 8 MB (beats 67.78%)  
+**Submitted:** 2026-12-17T19:34:17.849Z  
 
 ```cpp
 class Solution {
 public:
     bool rotateString(string s, string goal) {
         if(s.length()!=goal.length()) return false;
-         s+=s;
-         for(int i=0;i<goal.length();i++){
-            bool match = true;
-            for(int j=0;j<goal.length();j++){
-                if (s[i + j] != goal[j]) {
-                    match = false;
-                    break;
-                }
-            }
-            if (match) return true;
-
-         }
-         return false;
+        if((s+s).find(goal)!=string::npos){
+            return true;
+        }
+        return false;
     }
 };
 ```
