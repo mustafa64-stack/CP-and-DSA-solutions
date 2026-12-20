@@ -7,7 +7,7 @@ public:
                 count++;
                 ncount=max(ncount,count);
             }else{
-                ncount=max(ncount,count);
+
                 count=0;
             }
            
