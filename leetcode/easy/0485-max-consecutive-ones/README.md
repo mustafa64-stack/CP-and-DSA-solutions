@@ -37,9 +37,9 @@ Output: 2
 ## Solution
 
 **Language:** C++  
-**Runtime:** 1 ms (beats 40.13%)  
-**Memory:** 50 MB (beats 94.01%)  
-**Submitted:** 2026-12-20T17:48:46.339Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 50 MB (beats 78.14%)  
+**Submitted:** 2026-12-20T17:49:28.669Z  
 
 ```cpp
 class Solution {
@@ -51,7 +51,7 @@ public:
                 count++;
                 ncount=max(ncount,count);
             }else{
-                ncount=max(ncount,count);
+
                 count=0;
             }
            
