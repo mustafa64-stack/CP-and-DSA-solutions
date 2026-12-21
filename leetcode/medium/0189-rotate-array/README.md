@@ -8,6 +8,8 @@ Given an integer array `nums`, rotate the array to the right by `k` steps, where
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -35,32 +37,38 @@ rotate 2 steps to the right: [3,99,-1,-100]
 
  **Constraints:** 
 
-- 1 <= nums.length <= 105
-- -231 <= nums[i] <= 231 - 1
-- 0 <= k <= 105
+- `1 <= nums.length <= 105`
+- `-231 <= nums[i] <= 231 - 1`
+- `0 <= k <= 105`
 
  
 
  **Follow up:** 
 
-- Try to come up with as many solutions as you can. There are at least three different ways to solve this problem.
-- Could you do it in-place with O(1) extra space?
+- Try to come up with as many solutions as you can. There are at least **three** different ways to solve this problem.
+- Could you do it in-place with `O(1)` extra space?
 
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 263.5 MB (beats 7.67%)  
-**Submitted:** 2026-10-09T12:25:08.539Z  
+**Runtime:** 13 ms (beats 12.98%)  
+**Memory:** 262.2 MB (beats 97.74%)  
+**Submitted:** 2026-12-21T17:59:48.403Z  
 
 ```cpp
 class Solution {
 public:
     void rotate(vector<int>& nums, int k) {
+        vector<int> v;
         k=k%nums.size();
-        reverse(nums.begin(),nums.end());
-        reverse(nums.begin(),nums.begin()+k);
-        reverse(nums.begin()+k,nums.end());
+        int n=nums.size();
+        for(int i=(n-k);i<n;i++){
+            v.push_back(nums[i]);
+        }
+        for(int i=0;i<n-k;i++){
+            v.push_back(nums[i]);
+        }
+        nums=v;
     }
 };
 ```
