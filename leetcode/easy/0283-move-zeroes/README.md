@@ -6,10 +6,12 @@
 
 Given an integer array `nums`, move all `0`'s to the end of it while maintaining the relative order of the non-zero elements.
 
- **Note**  that you must do this in-place without making a copy of the array.
+ **Note** that you must do this in-place without making a copy of the array.
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -30,33 +32,36 @@ Output: [0]
 
  **Constraints:** 
 
-- 1 <= nums.length <= 104
-- -231 <= nums[i] <= 231 - 1
+- `1 <= nums.length <= 104`
+- `-231 <= nums[i] <= 231 - 1`
 
  
 
- **Follow up:**  Could you minimize the total number of operations done?
+ **Follow up:** Could you minimize the total number of operations done?
 
 ## Solution
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 23.9 MB (beats 55.18%)  
-**Submitted:** 2026-10-06T11:53:12.975Z  
+**Memory:** 23.8 MB (beats 64.04%)  
+**Submitted:** 2026-12-22T17:40:31.276Z  
 
 ```cpp
 class Solution {
 public:
     void moveZeroes(vector<int>& nums) {
-        int i=0,j=0;
-        int n=nums.size();
-        while(i<n){
-            if(nums[i]!=0){
-                swap(nums[i],nums[j]);
-                j++;
-            }i++;
+        int ip=0;
+        for(int i=0;i<nums.size();i++){
+            if(nums[i]!=0)
+            {nums[ip]=nums[i];
+            ip++;}
         }
-    }
+        while(ip<nums.size()){
+            nums[ip++]=0;
+            
+        }
+
+    };
 };
 ```
 
