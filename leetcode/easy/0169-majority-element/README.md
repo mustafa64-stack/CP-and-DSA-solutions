@@ -4,12 +4,14 @@
 
 ## Problem
 
-Given an array `nums` of size `n`, return  *the majority element*.
+Given an array `nums` of size `n`, return *the majority element*.
 
 The majority element is the element that appears more than `⌊n / 2⌋` times. You may assume that the majority element always exists in the array.
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -30,35 +32,41 @@ Output: 2
 
  **Constraints:** 
 
-- n == nums.length
-- 1 <= n <= 5 * 104
-- -109 <= nums[i] <= 109
+- `n == nums.length`
+- `1 <= n <= 5 * 104`
+- `-109 <= nums[i] <= 109`
 - The input is generated such that a majority element will exist in the array.
 
  
 
- **Follow-up:**  Could you solve the problem in linear time and in `O(1)` space?
+ **Follow-up:** Could you solve the problem in linear time and in `O(1)` space?
 
 ## Solution
 
 **Language:** C++  
-**Runtime:** 1 ms (beats 38.40%)  
-**Memory:** 42 MB (beats 36.34%)  
-**Submitted:** 2026-10-14T03:21:46.362Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 41.9 MB (beats 89.18%)  
+**Submitted:** 2026-12-24T18:51:24.049Z  
 
 ```cpp
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
-        int cnt=0,ele;
-        for(int i=0;i<nums.size();i++){
+        int me;
+        int cnt=0;
+        for(auto i:nums){
             if(cnt==0){
-                ele=nums[i];
+                me=i;
+                cnt=1;
+            }
+            else if(me==i){
                 cnt++;
             }
-            else if(nums[i]==ele) cnt++;
-            else cnt--;
-        } return ele;
+            else{
+                cnt--;
+            }
+        }
+        return me;
     }
 };
 ```
