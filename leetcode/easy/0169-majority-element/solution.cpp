@@ -1,14 +1,20 @@
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
-        int cnt=0,ele;
-        for(int i=0;i<nums.size();i++){
+        int me;
+        int cnt=0;
+        for(auto i:nums){
             if(cnt==0){
-                ele=nums[i];
+                me=i;
+                cnt=1;
+            }
+            else if(me==i){
                 cnt++;
             }
-            else if(nums[i]==ele) cnt++;
-            else cnt--;
-        } return ele;
+            else{
+                cnt--;
+            }
+        }
+        return me;
     }
 };
