@@ -57,15 +57,15 @@ It is not required to do the modifications in-place.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 7 ms (beats 62.65%)  
-**Memory:** 128.3 MB (beats 38.14%)  
-**Submitted:** 2026-12-25T17:13:57.937Z  
+**Runtime:** 8 ms (beats 46.97%)  
+**Memory:** 128.1 MB (beats 78.05%)  
+**Submitted:** 2026-12-25T17:15:19.925Z  
 
 ```cpp
 class Solution {
 public:
     vector<int> rearrangeArray(vector<int>& nums) {
-        vector<int> arr(nums.size());
+        vector<int> arr(nums.size(),0);
         int pos=0,neg=1;
         for(int i=0;i<nums.size();i++){
             if(nums[i]>0){
