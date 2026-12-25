@@ -1,15 +1,17 @@
 class Solution {
 public:
     vector<int> rearrangeArray(vector<int>& nums) {
-        vector<int> pos,neg;
-        for(auto i:nums){
-            if(i>0) pos.push_back(i);
-            else neg.push_back(i);}
-            for(int i=0;i<nums.size()/2;i++){
-                nums[2*i]=pos[i];
-                nums[2*i+1]=neg[i];
-            
+        vector<int> arr(nums.size());
+        int pos=0,neg=1;
+        for(int i=0;i<nums.size();i++){
+            if(nums[i]>0){
+                arr[pos]=nums[i];
+                pos+=2;
+            }else{
+                arr[neg]=nums[i];
+                neg+=2;
+            }
         }
-        return nums;
+        return arr;
     }
 };
