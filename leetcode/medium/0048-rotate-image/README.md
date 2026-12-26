@@ -4,12 +4,14 @@
 
 ## Problem
 
-You are given an `n x n` 2D `matrix` representing an image, rotate the image by  **90**  degrees (clockwise).
+You are given an `n x n` 2D `matrix` representing an image, rotate the image by **90** degrees (clockwise).
 
-You have to rotate the image  **in-place**, which means you have to modify the input 2D matrix directly.  **DO NOT**  allocate another 2D matrix and do the rotation.
+You have to rotate the image **in-place**, which means you have to modify the input 2D matrix directly. **DO NOT** allocate another 2D matrix and do the rotation.
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -30,16 +32,16 @@ Output: [[15,13,2,5],[14,3,4,1],[12,6,8,9],[16,7,10,11]]
 
  **Constraints:** 
 
-- n == matrix.length == matrix[i].length
-- 1 <= n <= 20
-- -1000 <= matrix[i][j] <= 1000
+- `n == matrix.length == matrix[i].length`
+- `1 <= n <= 20`
+- `-1000 <= matrix[i][j] <= 1000`
 
 ## Solution
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 10.1 MB (beats 92.34%)  
-**Submitted:** 2026-10-19T20:28:46.009Z  
+**Memory:** 10.2 MB (beats 11.04%)  
+**Submitted:** 2026-12-26T17:37:50.289Z  
 
 ```cpp
 class Solution {
