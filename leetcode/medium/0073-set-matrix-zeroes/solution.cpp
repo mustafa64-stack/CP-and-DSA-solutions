@@ -1,24 +1,22 @@
 class Solution {
 public:
     void setZeroes(vector<vector<int>>& matrix) {
-        int n=matrix.size();
-        int m= matrix[0].size();
-        vector<int> col(m,0);
-        vector<int> row(n,0);
-        for(int i=0;i<n;i++){
-            for(int j=0;j<m;j++){
-                if(matrix[i][j]==0){
-                    col[j]=1;
-                    row[i]=1;
+        vector<vector<int>> m=matrix;
+        int row=matrix.size();
+        int col=matrix[0].size();
+        for(int i=0;i<row;i++){
+            for(int j=0;j<col;j++){
+                if(m[i][j]==0){
+                    for(int k=0;k<col;k++){
+                        matrix[i][k]=0;
+                    }
+                    for(int k=0;k<row;k++){
+                        matrix[k][j]=0;
+                    }
                 }
+
             }
         }
-        for(int i=0;i<n;i++){
-            for(int j=0;j<m;j++){
-                if(col[j] || row[i]){
-                    matrix[i][j]=0;
-                }
-            }
-        }
+
     }
 };
