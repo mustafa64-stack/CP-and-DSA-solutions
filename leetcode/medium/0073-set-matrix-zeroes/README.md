@@ -10,6 +10,8 @@ You must do it in place.
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -30,49 +32,47 @@ Output: [[0,0,0,0],[0,4,5,0],[0,3,1,0]]
 
  **Constraints:** 
 
-- m == matrix.length
-- n == matrix[0].length
-- 1 <= m, n <= 200
-- -231 <= matrix[i][j] <= 231 - 1
+- `m == matrix.length`
+- `n == matrix[0].length`
+- `1 <= m, n <= 200`
+- `-231 <= matrix[i][j] <= 231 - 1`
 
  
 
  **Follow up:** 
 
-- A straightforward solution using O(mn) space is probably a bad idea.
-- A simple improvement uses O(m + n) space, but still not the best solution.
+- A straightforward solution using `O(mn)` space is probably a bad idea.
+- A simple improvement uses `O(m + n)` space, but still not the best solution.
 - Could you devise a constant space solution?
 
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 21 MB (beats 63.86%)  
-**Submitted:** 2026-10-20T07:40:50.437Z  
+**Runtime:** 25 ms (beats 14.62%)  
+**Memory:** 21.7 MB (beats 10.83%)  
+**Submitted:** 2026-12-27T16:49:48.928Z  
 
 ```cpp
 class Solution {
 public:
     void setZeroes(vector<vector<int>>& matrix) {
-        int n=matrix.size();
-        int m= matrix[0].size();
-        vector<int> col(m,0);
-        vector<int> row(n,0);
-        for(int i=0;i<n;i++){
-            for(int j=0;j<m;j++){
-                if(matrix[i][j]==0){
-                    col[j]=1;
-                    row[i]=1;
+        vector<vector<int>> m=matrix;
+        int row=matrix.size();
+        int col=matrix[0].size();
+        for(int i=0;i<row;i++){
+            for(int j=0;j<col;j++){
+                if(m[i][j]==0){
+                    for(int k=0;k<col;k++){
+                        matrix[i][k]=0;
+                    }
+                    for(int k=0;k<row;k++){
+                        matrix[k][j]=0;
+                    }
                 }
+
             }
         }
-        for(int i=0;i<n;i++){
-            for(int j=0;j<m;j++){
-                if(col[j] || row[i]){
-                    matrix[i][j]=0;
-                }
-            }
-        }
+
     }
 };
 ```
