@@ -40,21 +40,18 @@ Output: [[15,13,2,5],[14,3,4,1],[12,6,8,9],[16,7,10,11]]
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 10.2 MB (beats 11.04%)  
-**Submitted:** 2026-12-26T17:37:50.289Z  
+**Memory:** 10.4 MB (beats 11.00%)  
+**Submitted:** 2026-12-28T20:20:52.680Z  
 
 ```cpp
 class Solution {
 public:
     void rotate(vector<vector<int>>& matrix) {
-        int n=matrix.size();
-        for(int i=0;i<n;i++){
-            for(int j=i+1;j<n;j++){
-                swap(matrix[i][j],matrix[j][i]);
+        vector<vector<int>> a=matrix;
+        for(int i=0;i<a.size();i++){
+            for(int j=0;j<a.size();j++){
+                matrix[j][a.size()-i-1]=a[i][j];
             }
-        }
-        for(auto &i:matrix){
-            reverse(i.begin(),i.end());
         }
     }
 };
