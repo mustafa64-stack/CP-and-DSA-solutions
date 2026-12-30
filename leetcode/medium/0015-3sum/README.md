@@ -48,42 +48,45 @@ Explanation: The only possible triplet sums up to 0.
 
  **Constraints:** 
 
-- 3 <= nums.length <= 3000
-- -105 <= nums[i] <= 105
+- `3 <= nums.length <= 3000`
+- `-105 <= nums[i] <= 105`
 
 ## Solution
 
 **Language:** C++  
-**Runtime:** 51 ms (beats 42.74%)  
-**Memory:** 29.1 MB (beats 40.26%)  
-**Submitted:** 2026-11-29T18:30:26.068Z  
+**Runtime:** 1416 ms (beats 5.01%)  
+**Memory:** 293.4 MB (beats 6.12%)  
+**Submitted:** 2026-12-30T10:14:29.973Z  
 
 ```cpp
 class Solution {
 public:
     vector<vector<int>> threeSum(vector<int>& nums) {
-        sort(nums.begin(), nums.end());
-        vector<vector<int>> res;
-        int n = nums.size();
-        for (int i = 0; i < n - 2; i++) {
-            if (i > 0 && nums[i] == nums[i - 1]) continue;
-            int l = i + 1, r = n - 1;
-            while (l < r) {
-                int s = nums[i] + nums[l] + nums[r];
-                if (s < 0) l++;
-                else if (s > 0) r--;
+        int n=nums.size();
+        set<vector<int>> s;
+        sort(nums.begin(),nums.end());
+        if(n<3) return {};
+        for(int i=0;i<n-2;i++){
+            int j=i+1;
+            int k=n-1;
+            while(j<k){
+                if((nums[i]+nums[j]+nums[k])>0){
+                    k--;
+                }
+                else if((nums[i]+nums[j]+nums[k])<0){
+                    j++;
+                }
                 else {
-                    res.push_back({nums[i], nums[l], nums[r]});
-                    l++; r--;
-                    while (l < r && nums[l] == nums[l - 1]) l++;
-                    while (l < r && nums[r] == nums[r + 1]) r--;
+                    vector<int> v={nums[i],nums[j],nums[k]};
+                    s.insert(v);
+                    j++;
+                    k--;
                 }
             }
         }
-        return res;
+        return vector<vector<int>> (s.begin(),s.end());
     }
 };
-
 ```
 
 ---
