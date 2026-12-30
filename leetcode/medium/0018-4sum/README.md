@@ -43,9 +43,9 @@ Output: [[2,2,2,2]]
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 8.5 MB  
-**Submitted:** 2026-12-30T14:27:17.965Z  
+**Runtime:** 216 ms (beats 5.38%)  
+**Memory:** 53.3 MB (beats 7.09%)  
+**Submitted:** 2026-12-30T14:27:23.820Z  
 
 ```cpp
 class Solution {
@@ -58,10 +58,12 @@ public:
             for(int j=i+1;j<n-2;j++){
                 int l=j+1,r=n-1;
                 while(l<r){
-                if((long long)(nums[i]+nums[j]+nums[l]+nums[r])>(long long)target){
+                    long long sum = (long long)nums[i] + nums[j] + nums[l] + nums[r];
+
+                if(sum>(long long)target){
                     r--;
                 }
-                else if((long long)(nums[i]+nums[j]+nums[l]+nums[r])<(long long)target){
+                else if(sum<(long long)target){
                     l++;
                 }else{
                     vector<int> v={nums[i],nums[j],nums[l],nums[r]};
