@@ -8,10 +8,12 @@ public:
             for(int j=i+1;j<n-2;j++){
                 int l=j+1,r=n-1;
                 while(l<r){
-                if((long long)(nums[i]+nums[j]+nums[l]+nums[r])>(long long)target){
+                    long long sum = (long long)nums[i] + nums[j] + nums[l] + nums[r];
+
+                if(sum>(long long)target){
                     r--;
                 }
-                else if((long long)(nums[i]+nums[j]+nums[l]+nums[r])<(long long)target){
+                else if(sum<(long long)target){
                     l++;
                 }else{
                     vector<int> v={nums[i],nums[j],nums[l],nums[r]};
