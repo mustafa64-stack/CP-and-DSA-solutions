@@ -1,14 +1,22 @@
 class Solution {
 public:
     void sortColors(vector<int>& nums) {
-        int temp,t;
-        for(int i=0;i<nums.size();i++){
-            temp=i;
-            for(int j=i+1;j<nums.size();j++){
-                if(nums[j]<nums[temp]) {temp=j;}
+        int n=nums.size();
+        if(n<1) return ;
+        int curr=0,r=n-1,l=0;
+        while(curr<=r){
+            if(nums[curr]==0){
+                swap(nums[curr],nums[l]);
+                curr++;
+                l++;
             }
-            swap(nums[temp],nums[i]);
-
+            else if(nums[curr]==1){
+                curr++;
+            }
+            else{
+                swap(nums[curr],nums[r]);
+                r--;
+            }
         }
     }
 };
