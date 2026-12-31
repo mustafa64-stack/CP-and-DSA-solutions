@@ -4,10 +4,12 @@
 
 ## Problem
 
-Given an integer array `nums`, find the subarray with the largest sum, and return  *its sum*.
+Given an integer array `nums`, find the subarray with the largest sum, and return *its sum*.
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -39,31 +41,34 @@ Explanation: The subarray [5,4,-1,7,8] has the largest sum 23.
 
  **Constraints:** 
 
-- 1 <= nums.length <= 105
-- -104 <= nums[i] <= 104
+- `1 <= nums.length <= 105`
+- `-104 <= nums[i] <= 104`
 
  
 
- **Follow up:**  If you have figured out the `O(n)` solution, try coding another solution using the  **divide and conquer**  approach, which is more subtle.
+ **Follow up:** If you have figured out the `O(n)` solution, try coding another solution using the **divide and conquer** approach, which is more subtle.
 
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 71.7 MB (beats 51.88%)  
-**Submitted:** 2026-10-05T13:08:47.625Z  
+**Runtime:** 1 ms (beats 45.85%)  
+**Memory:** 71.5 MB (beats 79.67%)  
+**Submitted:** 2026-12-31T17:01:01.384Z  
 
 ```cpp
 class Solution {
 public:
     int maxSubArray(vector<int>& nums) {
-        long long sum=0,maxi=INT_MIN;
+        int  curr_s=0;
+        int max_s=INT_MIN;
         for(int i=0;i<nums.size();i++){
-            sum+=nums[i];
-            maxi=max(sum,maxi);
-            if(sum<0) sum=0;
+            if(curr_s<=0){
+                curr_s=0;
+            }
+            curr_s+=nums[i];
+            max_s=max(curr_s,max_s);
         }
-        return maxi;
+        return max_s;
     }
 };
 ```
