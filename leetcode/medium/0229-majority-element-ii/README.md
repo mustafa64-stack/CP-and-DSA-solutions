@@ -48,26 +48,45 @@ Output: [1,2]
 ## Solution
 
 **Language:** C++  
-**Runtime:** 17 ms (beats 6.73%)  
-**Memory:** 27 MB (beats 6.68%)  
-**Submitted:** 2026-12-31T18:34:38.992Z  
+**Runtime:** 0 ms  
+**Memory:** 8.2 MB  
+**Submitted:** 2027-01-01T11:04:48.829Z  
 
 ```cpp
 class Solution {
 public:
     vector<int> majorityElement(vector<int>& nums) {
-        map<int,int> m;
         vector<int> v;
+        int cd1=INT_MIN;
+        int cd2=INT_MIN;
+        int cnt1=0,cnt2=0;
         for(int i=0;i<nums.size();i++){
-            m[nums[i]]+=1;
-        }
+            if(cnt1==0 && nums[i]!=cd2){
+                cd1=nums[i];
+                cnt1++;
+            }else if(cnt2==0 && nums[i]!=cd1){
+                cd2=nums[i];
+                cnt2++;
+            }else if(nums[i]==cd1){
+                cnt1++;
+            }else if(nums[i]==cd2) cnt2++;
+            else{
+                cnt1--;
+                cnt2--;
+            }
+            cnt1=0,cnt2=0;
         for(int i=0;i<nums.size();i++){
-            if(m[nums[i]]>nums.size()/3){
-                if(find(v.begin(),v.end(),nums[i])==v.end()) 
-                v.push_back(nums[i]);
+            if(nums[i]==cd1){
+                cnt1++;
+            }else if(nums[i]==cd2){
+                cnt2++;
             }
         }
-        return v;
+
+        }
+                if(cnt1>nums.size()/3) v.push_back(cd1);
+                if(cnt2>nums.size()/3) v.push_back(cd2);
+                return v;
     }
 };
 ```
