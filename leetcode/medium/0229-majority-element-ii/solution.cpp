@@ -18,7 +18,7 @@ public:
             else{
                 cnt1--;
                 cnt2--;
-            }
+            }}
             cnt1=0,cnt2=0;
         for(int i=0;i<nums.size();i++){
             if(nums[i]==cd1){
@@ -28,7 +28,7 @@ public:
             }
         }
 
-        }
+      
                 if(cnt1>nums.size()/3) v.push_back(cd1);
                 if(cnt2>nums.size()/3) v.push_back(cd2);
                 return v;
