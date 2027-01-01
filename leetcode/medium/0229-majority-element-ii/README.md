@@ -48,9 +48,9 @@ Output: [1,2]
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 8.2 MB  
-**Submitted:** 2027-01-01T11:04:48.829Z  
+**Runtime:** 1 ms (beats 58.56%)  
+**Memory:** 23.6 MB (beats 76.92%)  
+**Submitted:** 2027-01-01T11:04:53.637Z  
 
 ```cpp
 class Solution {
@@ -73,7 +73,7 @@ public:
             else{
                 cnt1--;
                 cnt2--;
-            }
+            }}
             cnt1=0,cnt2=0;
         for(int i=0;i<nums.size();i++){
             if(nums[i]==cd1){
@@ -83,7 +83,7 @@ public:
             }
         }
 
-        }
+      
                 if(cnt1>nums.size()/3) v.push_back(cd1);
                 if(cnt2>nums.size()/3) v.push_back(cd2);
                 return v;
